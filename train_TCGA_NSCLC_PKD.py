@@ -1261,7 +1261,7 @@ def get_parser():
     parser.add_argument('--k', type=int, default=5, help='number of runs (default: 10)')
     parser.add_argument('--k_start', type=int, default=-1, help='start run (default: -1, last run)')
     parser.add_argument('--k_end', type=int, default=-1, help='end run (default: -1, first run)')
-    parser.add_argument('--split_dir', type=str, default='/data/minghongduan/project2spring/sourcecode/PKDRevision/NIGD_promptlearn_new/task_subtyping_nsclc',
+    parser.add_argument('--split_dir', type=str, default='./task_subtyping_nsclc',
                         help='manually specify the set of splits to use, instead of infering from the task and label_frac argument (default: None)')
     return parser.parse_args()
 
