@@ -172,9 +172,9 @@ def append_eval_metric_storage(storage, eval_result):
         storage["metrics"][metric_name].append(eval_result["metrics"][metric_name])
 
 
-def print_eval_metric_storage_for_(prefix, storage, _index):
-    print(f'{prefix} auc : {storage["auc"][_index]:.6f}')
-    print(f'{prefix} pr_auc : {storage["pr_auc"][_index]:.6f}')
+def print_eval_metric_storage_for_(prefix, storage, fold_index):
+    print(f'{prefix} auc : {storage["auc"][fold_index]:.6f}')
+    print(f'{prefix} pr_auc : {storage["pr_auc"][fold_index]:.6f}')
     selected_metrics = {
         metric_name: storage["metrics"][metric_name][fold_index]
         for metric_name in ALL_THRESHOLD_METRIC_NAMES
