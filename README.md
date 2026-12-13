@@ -201,3 +201,20 @@ Some descriptions printed by `--help` contain legacy defaults; the defaults abov
 - A matching `*_threshold_*.json` file stores the threshold selected by maximum validation macro-F1 over `0.01, 0.02, ..., 0.99` at the saved checkpoint's epoch. Test evaluation requires this JSON and reuses its threshold. Keep it with its checkpoint set; older checkpoints without threshold files cannot be evaluated by the current evaluation methods without adaptation. Do not select thresholds on the test set.
 - Console output includes ROC-AUC, PR-AUC, accuracy, macro-F1, sensitivity, specificity, and confusion counts, followed by means and standard deviations across the processed splits. Prepare nonempty splits with both positive and negative examples for each evaluated target; otherwise ROC-AUC is undefined and checkpoint selection may fail.
 - Checkpoint directories are fixed in the scripts, and filenames do not include the seed or `--comment`. Repeating a task on the same split, including concurrent runs with different seeds, can overwrite checkpoints and threshold files. Archive existing results or edit the `ckpt_dir` argument passed to `Optimizer` before starting a separate experiment.
+
+## Model Checkpoints
+
+The PKD model checkpoints are available upon request via
+[Hugging Face](https://huggingface.co/MinghongDuan/PKD).
+
+To request access, please follow the steps below:
+
+1. Log in to your Hugging Face account.
+2. Complete and submit the access request form on the model page.
+3. Wait for manual approval from the authors.
+4. Once approved, download the checkpoints using the same
+   Hugging Face account.
+
+The pretrained CONCH weights are not included in the released
+checkpoints. Please request access separately from the
+[official CONCH repository](https://huggingface.co/MahmoodLab/CONCH).
