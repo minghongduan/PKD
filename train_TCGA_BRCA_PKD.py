@@ -172,9 +172,9 @@ def append_eval_metric_storage(storage, eval_result):
         storage["metrics"][metric_name].append(eval_result["metrics"][metric_name])
 
 
-def print_eval_metric_storage_for_fold(prefix, storage, fold_index):
-    print(f'{prefix} auc : {storage["auc"][fold_index]:.6f}')
-    print(f'{prefix} pr_auc : {storage["pr_auc"][fold_index]:.6f}')
+def print_eval_metric_storage_for_(prefix, storage, _index):
+    print(f'{prefix} auc : {storage["auc"][_index]:.6f}')
+    print(f'{prefix} pr_auc : {storage["pr_auc"][_index]:.6f}')
     selected_metrics = {
         metric_name: storage["metrics"][metric_name][fold_index]
         for metric_name in ALL_THRESHOLD_METRIC_NAMES
@@ -1016,7 +1016,7 @@ class Optimizer:
         if bag_auc_ByTeacher_withAttnScore >= self.bag_auc_best:
             print(f'Validation bag auc increased ({self.bag_auc_best:.6f} --> {bag_auc_ByTeacher_withAttnScore:.6f}).  Saving model ...')
             print_selected_threshold_metrics(
-                f'Fold{self.fold_id} Validation bag', bag_threshold, bag_validation_metrics
+                f'Run{self.fold_id} Validation bag', bag_threshold, bag_validation_metrics
             )
             self.bag_auc_best = bag_auc_ByTeacher_withAttnScore
             torch.save(self.model_encoder.state_dict(), os.path.join(self.checkpoint_dir, self.bag_auc_best_encoder_ckpt_name)) 
@@ -1217,10 +1217,10 @@ class Optimizer:
             bag_label_gt.reshape(-1), bag_label_prediction_withAttnScore.reshape(-1), bag_threshold
         )
 
-        print(f'Fold{self.fold_id} Test bag auc : {bag_auc_ByTeacher_withAttnScore:.6f}')
-        print(f'Fold{self.fold_id} Test bag pr_auc : {bag_pr_auc:.6f}')
+        print(f'Run{self.fold_id} Test bag auc : {bag_auc_ByTeacher_withAttnScore:.6f}')
+        print(f'Run{self.fold_id} Test bag pr_auc : {bag_pr_auc:.6f}')
         print_selected_threshold_metrics(
-            f'Fold{self.fold_id} Test bag', bag_threshold, bag_test_metrics
+            f'Run{self.fold_id} Test bag', bag_threshold, bag_test_metrics
         )
         add_selected_threshold_metrics_to_writer(
             self.writer, 'test_bag_best_val_f1', bag_threshold, bag_test_metrics, self.fold_id
@@ -1271,9 +1271,9 @@ def get_parser():
 
     parser.add_argument('--seed', default=10, type=int, help='random seed')
 
-    parser.add_argument('--k', type=int, default=5, help='number of folds (default: 10)')
-    parser.add_argument('--k_start', type=int, default=-1, help='start fold (default: -1, last fold)')
-    parser.add_argument('--k_end', type=int, default=-1, help='end fold (default: -1, first fold)')
+    parser.add_argument('--k', type=int, default=5, help='number of Runs (default: 10)')
+    parser.add_argument('--k_start', type=int, default=-1, help='start run (default: -1, last fold)')
+    parser.add_argument('--k_end', type=int, default=-1, help='end run (default: -1, first fold)')
     parser.add_argument('--split_dir', type=str, default='./task_subtyping_brca',
                         help='manually specify the set of splits to use, instead of infering from the task and label_frac argument (default: None)')
     return parser.parse_args()
@@ -1403,12 +1403,12 @@ if __name__ == "__main__":
         append_eval_metric_storage(bag_metric_storage, bag_results)
 
     print("")
-    print("All folds completed!")
+    print("All runs completed!")
     print("")
 
     for fold_pos, fold_id in enumerate(folds):
         print_eval_metric_storage_for_fold(
-            f'Fold{fold_id} Test bag', bag_metric_storage, fold_pos
+            f'Run{fold_id} Test bag', bag_metric_storage, fold_pos
         )
 
     print_eval_metric_summary('bag', bag_metric_storage)
